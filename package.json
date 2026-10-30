@@ -1,0 +1,16 @@
+{
+  "name": "bilingual-flow",
+  "version": "1.9.1",
+  "private": true,
+  "description": "Context-aware, offline-first English–Vietnamese Chrome extension (developer preview).",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/node/*.test.mjs",
+    "test:browser": "python scripts/run_browser_tests.py",
+    "package": "python scripts/package_release.py"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

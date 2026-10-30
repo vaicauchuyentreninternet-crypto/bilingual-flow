@@ -1,0 +1,27 @@
+# Release artifacts and generated screenshots
+dist/
+tests/.artifacts/
+*.zip
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# JavaScript tooling
+node_modules/
+coverage/
+.nyc_output/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Personal test credentials and local configuration
+.env
+.env.*
+*.local.json

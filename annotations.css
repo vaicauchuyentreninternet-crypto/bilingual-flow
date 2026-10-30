@@ -1,0 +1,14 @@
+/* Bilingual Flow 1.7: ordinary content-layer annotations, not Liquid Glass. */
+@font-face{font-family:"Gilroy Local";src:local("Gilroy Regular"),local("Gilroy-Regular"),local("Gilroy");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Gilroy Local";src:local("Gilroy Medium"),local("Gilroy-Medium"),local("Gilroy");font-style:normal;font-weight:500 600;font-display:swap}
+.bf-inline-translation[data-bf-owned],.bf-live-translation[data-bf-owned]{display:block!important;max-width:100%!important;margin:5px 0 2px!important;padding:4px 8px!important;border:0!important;border-left:2px solid rgba(70,148,144,.48)!important;border-radius:3px 9px 9px 3px!important;background:rgba(120,171,166,.10)!important;color:inherit!important;font:500 11.7px/1.52 "Gilroy Local","Gilroy","SF Pro Display",-apple-system,system-ui,sans-serif!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;user-select:text!important;pointer-events:auto!important}
+.bf-live-translation.bf-twitch-caption{margin:2px 0!important;padding:2px 6px!important;font-size:11px!important}
+.bf-live-translation.bf-ai-caption{font-size:.88em!important;line-height:1.55!important}
+/* Semantic mixed-markup captions: preserve original DOM structure and controls. */
+.bf-context-translation[data-bf-owned]{
+  display:block!important;max-width:100%!important;margin:5px 0 9px!important;
+  padding:6px 10px!important;border:0!important;border-left:2px solid #1877F2!important;
+  border-radius:3px 9px 9px 3px!important;background:rgba(24,119,242,.065)!important;
+  color:inherit!important;font:500 .94em/1.5 "Gilroy Local","Gilroy","SF Pro Display",-apple-system,system-ui,sans-serif!important;
+  white-space:pre-wrap!important;overflow-wrap:anywhere!important;user-select:text!important;
+}

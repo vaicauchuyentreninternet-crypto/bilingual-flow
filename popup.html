@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Bilingual Flow · Pure Glass</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-material="glass">
+  <main class="stage">
+    <header class="brand">
+      <div class="identity">
+        <img class="brand-mark" src="icons/mark.svg" alt="" width="38" height="38">
+        <div class="brand-copy"><h1>Bilingual Flow</h1><p>Translate, seamlessly.</p></div>
+      </div>
+      <button id="glass-toggle" class="glass-toggle" type="button" aria-pressed="true" title="Tắt chất liệu kính" aria-label="Chất liệu kính đang bật">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="m12 2.5 1.9 5.7a2 2 0 0 0 1.3 1.3l5.7 1.9-5.7 1.9a2 2 0 0 0-1.3 1.3L12 20l-1.9-5.6a2 2 0 0 0-1.3-1.3L3.2 11.3l5.7-1.9a2 2 0 0 0 1.3-1.3L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="m19.4 18 .6 1.7a1.2 1.2 0 0 0 .7.7l1.7.6-1.7.6a1.2 1.2 0 0 0-.7.7L19.4 24l-.6-1.7a1.2 1.2 0 0 0-.7-.7l-1.7-.6 1.7-.6a1.2 1.2 0 0 0 .7-.7l.6-1.7Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+        <span id="glass-label">Kính</span>
+      </button>
+    </header>
+
+    <section class="island site" aria-label="Website hiện tại">
+      <div class="site-copy"><span class="eyebrow">ĐANG HOẠT ĐỘNG TRÊN</span><strong id="site-name">Đang kết nối…</strong></div>
+      <label class="switch" title="Bật/tắt trên website"><input id="enabled" type="checkbox" checked aria-label="Bật dịch trên website hiện tại"><span aria-hidden="true"></span></label>
+    </section>
+    <p id="site-alert" class="notice" hidden role="status"></p>
+
+    <section class="island control-section" aria-labelledby="section-main">
+      <div class="section-head"><h2 id="section-main">Tự động</h2><span>VI ⇄ EN</span></div>
+      <div class="settings">
+        <label class="setting"><span class="setting-copy"><strong>Dịch trang</strong><small>Chỉ dịch nội dung tiếng Anh</small></span><input id="page-auto" class="toggle" type="checkbox" checked></label>
+        <label class="setting"><span class="setting-copy"><strong>Dịch khi gõ</strong><small>Tiếng Anh hiện cạnh ô nhập</small></span><input id="compose" class="toggle" type="checkbox" checked></label>
+        <label class="setting"><span class="setting-copy"><strong>Enter tự gửi</strong><small>Dịch câu mới nhất rồi gửi</small></span><input id="auto-enter" class="toggle" type="checkbox"></label>
+      </div>
+    </section>
+
+    <details class="island more">
+      <summary><span>Tùy chọn khác</span><svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="more-body settings">
+        <label class="setting"><span class="setting-copy"><strong>Twitch & trợ lý AI</strong><small>Dịch nội dung cập nhật liên tục</small></span><input id="live" class="toggle" type="checkbox" checked></label>
+        <label class="setting"><span class="setting-copy"><strong>Tin nhắn mới</strong><small>Dịch nội dung hội thoại</small></span><input id="incoming" class="toggle" type="checkbox" checked></label>
+        <label class="setting"><span class="setting-copy"><strong>Kiểm tra nghĩa</strong><small>Dịch ngược sang tiếng Việt</small></span><input id="back" class="toggle" type="checkbox" checked></label>
+        <label class="setting"><span class="setting-copy"><strong>Thanh dịch gọn</strong><small>Chỉ mở rộng khi chọn</small></span><input id="preview-compact" class="toggle" type="checkbox" checked></label>
+        <div class="action-secondary"><button id="translate-page" type="button" title="Dịch lại toàn bộ trang">Dịch lại trang</button><button id="restore-page" type="button" title="Khôi phục tiếng gốc">Khôi phục gốc</button></div>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button id="show-panel" class="action-primary" type="button"><span>Mở trình dịch</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    </div>
+
+    <section class="engine" aria-label="Trạng thái trình dịch">
+      <div class="engine-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none"><path d="M5 8.5C5 6 7 4 9.5 4H15c2.7 0 4.5 1.9 4.5 4.3S17.6 12.6 15 12.6H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19 15.5c0 2.5-2 4.5-4.5 4.5H9c-2.7 0-4.5-1.9-4.5-4.3S6.4 11.4 9 11.4h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div class="engine-copy"><strong>Dịch trên thiết bị</strong><span id="status-mini" aria-live="polite" data-loading="true">Đang kiểm tra…</span></div>
+      <button id="open-setup" class="setup-link" type="button" title="Cài đặt mô hình dịch" aria-label="Cài đặt mô hình dịch"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiết lập · Bilingual Flow</title><link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<main class="page">
+  <section class="shell">
+    <header class="topline"><div class="identity"><img src="icons/mark.svg" alt="" width="40" height="40"><div><strong>Bilingual Flow</strong><span>Thiết lập mô hình dịch</span></div></div><span class="offline-tag">On-device</span></header>
+    <section class="intro"><span class="eyebrow">THIẾT LẬP</span><h1>Trò chuyện không rào cản.</h1><p>Kích hoạt hai chiều Anh ↔ Việt ngay trên Chrome. Mô hình được tải một lần khi khả dụng; không cần API key hay tài khoản.</p></section>
+    <section class="model-card" aria-label="Hai chiều dịch">
+      <div class="pair"><div class="pair-icon">EN <span>→</span> VI</div><div class="pair-desc"><b>Anh → Việt</b><small>Đọc nội dung, tin nhắn và phản hồi</small></div><span id="status-envi" class="status">Đang kiểm tra…</span></div>
+      <div id="progress-envi" class="progress" aria-label="Tiến trình tải Anh sang Việt"><span></span></div>
+      <div class="line"></div>
+      <div class="pair"><div class="pair-icon">VI <span>→</span> EN</div><div class="pair-desc"><b>Việt → Anh</b><small>Soạn và gửi nội dung bằng tiếng Anh</small></div><span id="status-vien" class="status">Đang kiểm tra…</span></div>
+      <div id="progress-vien" class="progress" aria-label="Tiến trình tải Việt sang Anh"><span></span></div>
+    </section>
+    <div class="buttons"><button class="primary" id="install">Tải / kích hoạt</button><button class="secondary" id="test" disabled>Thử dịch</button><button class="quiet" id="diagnostics">Sao chép chẩn đoán</button></div>
+    <div id="message" class="message" role="status">Sẵn sàng kiểm tra trình duyệt.</div>
+    <div class="results"><section><span class="eyebrow">EN → VI</span><p>Hello! Can you send the updated quotation tomorrow?</p><output id="result-envi">Chưa kiểm tra</output></section><section><span class="eyebrow">VI → EN</span><p>Tôi sẽ kiểm tra và trả lời bạn vào sáng mai.</p><output id="result-vien">Chưa kiểm tra</output></section></div>
+    <details class="help"><summary>Khi mô hình không tải được</summary><p>Trạng thái “Có thể tải” không bảo đảm Chrome tạo được trình dịch. Hãy cập nhật Chrome và kiểm tra <code>chrome://on-device-translation-internals/</code>. Bilingual Flow không chuyển nội dung sang một API trả phí khi dịch offline lỗi.</p></details>
+    <pre id="diagnostic-output" aria-label="Thông tin chẩn đoán"></pre>
+    <footer>Không cần tài khoản · Không gửi hội thoại lên máy chủ riêng · Không giới hạn lượt dịch theo API</footer>
+  </section>
+</main>
+<script src="translator.js"></script><script src="setup.js"></script>
+</body>
+</html>
