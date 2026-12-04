@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a reproducible translation or UI problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please use **synthetic content** and redact
+        usernames, account IDs, access tokens, and private chat messages.
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: e.g. 1.9.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Chrome version / operating system
+      placeholder: Chrome 138+, Windows 11 / macOS / Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: site
+    attributes:
+      label: Affected site type
+      options:
+        - Generic website
+        - Twitch
+        - Google Search
+        - Facebook / Instagram
+        - ChatGPT / Gemini
+        - Telegram / Discord
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps (sanitized)
+      description: Include a minimal HTML snippet if possible. Do not paste real conversations.
+      placeholder: |
+        1. Open page ...
+        2. Enable ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Translation model status
+      options:
+        - Both languages translate successfully in setup
+        - "downloadable, unable to create translator"
+        - No Translator API available
+        - Not tested
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Privacy checklist
+      options:
+        - label: I removed personal information and credentials from this report.
+          required: true

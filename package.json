@@ -5,6 +5,8 @@
   "description": "Context-aware, offline-first English–Vietnamese Chrome extension (developer preview).",
   "scripts": {
     "check": "node scripts/check.mjs",
+    "lint": "node scripts/check.mjs && python -m ruff check scripts tests",
+    "format:check": "python -m ruff format --check scripts tests",
     "test": "node --test tests/node/*.test.mjs",
     "test:browser": "python scripts/run_browser_tests.py",
     "package": "python scripts/package_release.py"
