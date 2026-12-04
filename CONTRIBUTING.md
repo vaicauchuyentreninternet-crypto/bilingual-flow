@@ -13,6 +13,8 @@ preview**; targeted, reproducible fixes are more valuable than broad rewrites.
 npm run check
 npm test
 python -m pip install -r requirements-dev.txt
+npm run lint
+npm run format:check
 python -m playwright install chromium
 npm run test:browser
 npm run package
